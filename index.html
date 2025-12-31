@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year My Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    background:black;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    color:white;
+}
+
+/* ---------- HEART INTRO ---------- */
+.heart-intro{
+    position:fixed;
+    inset:0;
+    background:black;
+    z-index:10;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    bottom:-10vh;
+    font-size:26px;
+    animation:rise 4s ease-in forwards;
+    opacity:0.9;
+}
+
+@keyframes rise{
+    0%{transform:translateY(0) scale(0.6); opacity:0;}
+    30%{opacity:1;}
+    100%{transform:translateY(-120vh) scale(1.2); opacity:0;}
+}
+
+/* ---------- BACKGROUNDS ---------- */
+.bg{
+    position:fixed;
+    inset:0;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:contain; /* FULL IMAGE */
+    opacity:0;
+    transform:scale(1.05);
+    transition:opacity 2.5s ease, transform 2.5s ease;
+    z-index:-3;
+}
+
+.bg.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+.bg.img1{ background-image:url("img1.jpeg"); }
+.bg.img2{
+    background-image:url("img2.jpeg");
+    filter:blur(18px);
+}
+
+/* Overlay */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:-2;
+}
+
+/* ---------- Fireworks ---------- */
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+/* ---------- CONTAINER ---------- */
+.container{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:clamp(16px,4vw,28px);
+}
+
+/* Scene 1 */
+.lock{
+    display:none;
+}
+
+.lock h1{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(2.6rem,7vw,3.2rem);
+    color:#ffb6c1;
+    text-shadow:0 0 30px #ff69b4;
+    animation:popIn 2s ease;
+}
+
+.lock button{
+    margin-top:22px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff69b4;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff69b4;
+}
+
+/* Scene 2 */
+.card{
+    display:none;
+}
+
+.card h2{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(2.4rem,6.5vw,3rem);
+    color:#ffb6c1;
+}
+
+.line{
+    opacity:0;
+    transform:translateY(18px);
+    transition:all 1.2s ease;
+    margin-top:14px;
+}
+
+.line.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.signature{
+    margin-top:20px;
+    color:#ffd1dc;
+    font-style:italic;
+}
+
+.secret-btn{
+    margin-top:24px;
+    padding:10px 26px;
+    border-radius:25px;
+    border:none;
+    background:linear-gradient(135deg,#ff69b4,#ff1493);
+    color:white;
+    cursor:pointer;
+}
+
+/* Kiss emojis */
+.kiss{
+    position:fixed;
+    font-size:26px;
+    animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-20vh); opacity:0;}
+}
+
+@keyframes popIn{
+    from{opacity:0; transform:scale(0.85);}
+    to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💓 HEART INTRO -->
+<div class="heart-intro" id="heartIntro"></div>
+
+<!-- BACKGROUNDS -->
+<div class="bg img1" id="bg1"></div>
+<div class="bg img2" id="bg2"></div>
+<div class="overlay"></div>
+
+<canvas id="fireworks"></canvas>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7e0a7c0f0d.mp3">
+</audio>
+
+<div class="container">
+
+    <div class="lock" id="lock">
+        <h1>Enter Lalithya 💖</h1>
+        <button onclick="enter()">Tap to enter</button>
+    </div>
+
+    <div class="card" id="card">
+        <h2>Happy New Year, Lalithya 💖</h2>
+
+        <div class="line">Wishing you a very Happy New Year, my love ✨</div>
+        <div class="line">You are my comfort, my smile, my safest place ❤️</div>
+        <div class="line">This year, I promise more love, more care, more us 💍</div>
+
+        <div class="signature line">“I choose you, today and always 💖”</div>
+
+        <button class="secret-btn" onclick="goToSecret()">💌 Tap to reveal my heart</button>
+    </div>
+
+</div>
+
+<script>
+/* 💓 Create floating hearts */
+const heartIntro = document.getElementById("heartIntro");
+const heartEmojis = ["💖","💗","💞","💘","❤️"];
+
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDelay=Math.random()*1.5+"s";
+    heartIntro.appendChild(h);
+}
+
+/* After hearts → show image 1 */
+setTimeout(()=>{
+    heartIntro.style.display="none";
+    document.getElementById("bg1").classList.add("show");
+    document.getElementById("lock").style.display="block";
+},3500);
+
+function enter(){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("card").style.display="block";
+
+    const bg2=document.getElementById("bg2");
+    bg2.classList.add("show");
+    bg2.style.filter="blur(0px)";
+
+    document.getElementById("music").play();
+
+    document.querySelectorAll(".line").forEach((el,i)=>{
+        setTimeout(()=>{
+            el.classList.add("show");
+            spawnKisses();
+        },i*1000);
+    });
+
+    startFireworks();
+}
+
+function spawnKisses(){
+    let k=document.createElement("div");
+    k.className="kiss";
+    k.innerHTML="💋";
+    k.style.left=Math.random()*100+"vw";
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(),5000);
+}
+
+function goToSecret(){
+    window.location.href="secret.html";
+}
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let particles=[];
+
+function createFirework(){
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height/2;
+    let colors=["#ff69b4","#ffd1dc","#ffffff"];
+    for(let i=0;i<60;i++){
+        particles.push({x,y,angle:Math.random()*Math.PI*2,speed:Math.random()*4+2,life:100,color:colors[Math.floor(Math.random()*colors.length)]});
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+        p.x+=Math.cos(p.angle)*p.speed;
+        p.y+=Math.sin(p.angle)*p.speed;
+        p.life--;
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x,p.y,2,2);
+        if(p.life<=0) particles.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+}
+
+function startFireworks(){
+    setInterval(createFirework,1400);
+    animate();
+}
+</script>
+
+</body>
+</html>
